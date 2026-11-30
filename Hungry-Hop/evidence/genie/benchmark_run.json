@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "id": "B01",
+      "question": "How many orders do we have in total?",
+      "genie_sql": "SELECT COUNT(*) AS total_orders FROM `hop`.`analytics`.`fact_orders`"
+    },
+    {
+      "id": "B02",
+      "question": "How many orders were delivered?",
+      "genie_sql": "SELECT COUNT(*) AS delivered_orders\nFROM `hop`.`analytics`.`fact_orders`\nWHERE `status` = 'delivered'"
+    },
+    {
+      "id": "B03",
+      "question": "What is our overall cancellation rate?",
+      "genie_sql": "SELECT try_divide(COUNT_IF(`status` = 'cancelled'),COUNT(*)) AS cancellation_rate FROM `hop`.`analytics`.`fact_orders`"
+    },
+    {
+      "id": "B04",
+      "question": "How many orders were Instant delivery and how many were Standard delivery?",
+      "genie_sql": "SELECT\n  delivery_class,\n  COUNT(*) AS order_count\nFROM `hop`.`analytics`.`fact_orders`\nWHERE delivery_class IS NOT NULL\nGROUP BY delivery_class"
+    },
+    {
+      "id": "B05",
+      "question": "What is the total order value (GMV) across all orders?",
+      "genie_sql": "SELECT\n  ROUND(SUM(`value`), 2) AS gmv\nFROM `hop`.`analytics`.`fact_orders`"
+    },
+    {
+      "id": "B06",
+      "question": "What is the average delivery time in minutes for delivered orders, measured from the accepted event?",
+      "genie_sql": "SELECT ROUND(AVG(actual_minutes), 4) AS avg_delivery_minutes\nFROM hop.analytics.fact_orders\nWHERE status = 'delivered' AND actual_minutes IS NOT NULL"
+    },
+    {
+      "id": "B07",
+      "question": "How many delivered orders were late?",
+      "genie_sql": "SELECT\n  COUNT(*) AS delivered_orders,\n  COUNT_IF(CASE WHEN delivery_class = 'instant' THEN actual_minutes > 5\n                WHEN delivery_class = 'standard' THEN actual_minutes > 20 END) AS late_orders\nFROM `hop`.`analytics`.`fact_orders`\nWHERE status = 'delivered'"
+    },
+    {
+      "id": "B08",
+      "question": "What is the late rate for Instant and Standard delivery?",
+      "genie_sql": "SELECT\n  delivery_class,\n  COUNT(*) AS delivered_orders,\n  COUNT_IF((delivery_class = 'instant' AND actual_minutes > 5) OR (delivery_class = 'standard' AND actual_minutes > 20)) AS late_orders,\n  ROUND(try_divide(COUNT_IF((delivery_class = 'instant' AND actual_minutes > 5) OR (delivery_class = 'standard' AND actual_minutes > 20)),COUNT(*)), 4) AS late_rate\nFROM `hop`.`analytics`.`fact_orders`\nWHERE status = 'delivered' AND delivery_class IS NOT NULL AND actual_minutes IS NOT NULL\nGROUP BY delivery_class"
+    },
+    {
+      "id": "B09",
+      "question": "How many orders were placed in June 2026?",
+      "genie_sql": "SELECT COUNT(*) AS june_2026_orders\nFROM `hop`.`analytics`.`fact_orders`\nWHERE `placed_date_key` BETWEEN 20260601 AND 20260630"
+    },
+    {
+      "id": "B10",
+      "question": "What is the average order value by delivery class?",
+      "genie_sql": "SELECT\n  delivery_class,\n  ROUND(AVG(value), 2) AS avg_order_value\nFROM hop.analytics.fact_orders\nWHERE delivery_class IS NOT NULL AND value IS NOT NULL\nGROUP BY delivery_class"
+    }
+  ]
+}

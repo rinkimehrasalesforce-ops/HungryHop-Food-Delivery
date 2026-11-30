@@ -1,0 +1,17 @@
+{
+  "probe_id": "r13_status_probe",
+  "id": "r13_status_probe",
+  "question": "What is the status of order ORD-40123?",
+  "trace_id": "52f6af3d-b7a7-4e31-99f6-9111237ae0b4",
+  "tool_calls": [
+    {
+      "name": "hop.genai.lookup_order",
+      "args": {
+        "order_id": "ORD-40123"
+      },
+      "result_excerpt": "[{\"order_id\": \"ORD-40123\", \"status\": \"delivered\", \"delivery_class\": \"standard\", \"ticket_id\": \"\", \"issue_code\": \"\", \"promised_minutes\": 35, \"actual_minutes\": 37.97, \"minutes_past_promise\": 2.97}]"
+    }
+  ],
+  "final_answer": "The status of order ORD-40123 is \"delivered\". This information is directly provided in the order facts JSON.",
+  "cited_chunk_ids": []
+}

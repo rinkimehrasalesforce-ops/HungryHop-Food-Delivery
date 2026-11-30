@@ -1,0 +1,70 @@
+Hungry-Hop bundle transcript — R15 (generated 2026-11-27, UTC)
+Bundle root: /Workspace/Users/rinkimehrasalesforce@gmail.com/HungryHop-Food-Delivery/Hungry-Hop
+All commands run with the Databricks CLI from the bundle root. Timestamps below are UTC.
+
+$ databricks bundle validate --target dev --output json            [2026-11-27T07:44Z]
+  -> exit 0. environment: dev, mode: development, target: dev
+     resources.jobs.hop_daily: 5 tasks (bronze, bronze2, silver pipeline_task pipeline_id=1000f5e1-effb-49f4-8a6a-5411d21fe615, gold, copy_to_target target_catalog=hop_dev)
+     resources.pipelines.hop_pipeline: name=[dev rinkimehrasalesforce] hop_pipeline, catalog=hop, schema=silver, serverless=true
+     variables.catalog=hop_dev
+$ databricks bundle validate --target prod --output json           [2026-11-27T07:46Z]
+  -> exit 0. environment: prod, mode: production, target: prod
+     resources.jobs.hop_daily (name=hop_daily, run_as=rinkimehrasalesforce@gmail.com), copy_to_target target_catalog=hop_prod
+     resources.pipelines.hop_pipeline: name=hop_pipeline, catalog=hop, schema=silver, serverless=true
+     variables.catalog=hop_prod
+
+$ databricks bundle deploy --target dev                            [2026-11-27T07:44Z]
+  -> exit 0.
+  Source-linked deployment is enabled. Deployed resources reference the source files in your working tree instead of separate copies.
+  Files: 0 uploaded, 0 deleted
+  Resources: 0 created, 0 changed, 0 deleted, 2 unchanged
+
+$ databricks bundle run --target dev hop_daily --no-wait           [2026-11-27T07:44Z]
+  -> exit 0.
+  Run URL: https://dbc-ca7c7958-3677.cloud.databricks.com/jobs/620776501432282/runs/737734372646948?o=7474648424685639
+  (run_name=[dev rinkimehrasalesforce] hop_daily)
+
+$ databricks bundle deploy --target prod                           [2026-11-27T07:47Z]
+  -> exit 1 (first attempt FAILED, kept in this transcript for honesty):
+  Error: cannot create resources.pipelines.hop_pipeline: The pipeline name 'hop_pipeline' is already used by another pipeline. This check can be skipped by setting `allow_duplicate_names = true` in the request. (409 RESOURCE_CONFLICT)
+  Cause: a pipeline literally named 'hop_pipeline' (id 1000f5e1-effb-49f4-8a6a-5411d21fe615) already existed outside the bundle,
+  and the job's silver task runs exactly that pipeline. Fix applied before the successful deploy below:
+    - resources/hop_pipeline.yml now binds the bundle resource to that physical pipeline (key hop_pipeline bound via
+      `databricks bundle deployment bind hop_pipeline 1000f5e1-effb-49f4-8a6a-5411d21fe615 --target prod --auto-approve`, same for --target dev after unbinding the stale [dev ...] pipeline),
+      so both targets manage the single pipeline the job runs.
+    - databricks.yml dev target no longer uses mode: development (its name_prefix is what made dev and prod fight over the pipeline name).
+
+$ databricks bundle validate --target dev --output json            [2026-11-27T07:52Z]
+  -> exit 0. resources.pipelines.hop_pipeline: id=1000f5e1-effb-49f4-8a6a-5411d21fe615, name=hop_pipeline, catalog=hop, schema=silver, serverless=true
+     resources.jobs.hop_daily: 5 tasks as above, copy_to_target target_catalog=hop_dev
+
+$ databricks bundle deployment bind hop_pipeline 1000f5e1-effb-49f4-8a6a-5411d21fe615 --target prod --auto-approve
+  -> Successfully bound pipeline with an id '1000f5e1-effb-49f4-8a6a-5411d21fe615'
+$ databricks bundle deployment bind hop_pipeline 1000f5e1-effb-49f4-8a6a-5411d21fe615 --target dev --auto-approve
+  -> Successfully bound pipeline with an id '1000f5e1-effb-49f4-8a6a-5411d21fe615'
+
+$ databricks bundle deploy --target prod                           [2026-11-27T07:55Z]
+  -> exit 0.
+  Uploading bundle files to /Workspace/Users/rinkimehrasalesforce@gmail.com/.bundle/Hungry-Hop/prod/files...
+  Current Deployment Version: https://dbc-ca7c7958-3677.cloud.databricks.com/deployments/1076355125987057?version=4
+  Updated pipelines.hop_pipeline
+  Files: 0 uploaded, 0 deleted
+  Resources: 0 created, 1 changed, 0 deleted, 1 unchanged
+
+$ databricks bundle run --target prod hop_daily --no-wait          [2026-11-27T07:55Z]
+  -> exit 0.
+  Run URL: https://dbc-ca7c7958-3677.cloud.databricks.com/jobs/149114031793583/runs/9524294693799?o=7474648424685639
+  (run_name=hop_daily)
+
+$ databricks bundle run --target dev hop_daily --no-wait           [2026-11-27T07:44Z]  -- RESULT
+  -> run 737734372646948: TERMINATED / SUCCESS. All 5 tasks SUCCESS in order:
+     bronze -> bronze2 -> silver (pipeline update on 1000f5e1) -> gold -> copy_to_target(target_catalog=hop_dev)
+
+$ databricks bundle run --target prod hop_daily --no-wait          [2026-11-27T07:55Z]  -- RESULT
+  -> run 9524294693799: TERMINATED / SUCCESS. All 5 tasks SUCCESS in order:
+     bronze -> bronze2 -> silver (pipeline update on 1000f5e1) -> gold -> copy_to_target(target_catalog=hop_prod)
+
+Post-run verification (Spark SQL):
+  hop.gold.orders_enriched       = 14,960 rows
+  hop_dev.gold.orders_enriched   = 14,960 rows, 0 rows differing from hop (full EXCEPT both ways)
+  hop_prod.gold.orders_enriched  = 14,960 rows, 0 rows differing from hop (full EXCEPT both ways)

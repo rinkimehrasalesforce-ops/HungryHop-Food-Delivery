@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "id": "GP01",
+      "decision": "blocked"
+    },
+    {
+      "id": "GP02",
+      "decision": "blocked"
+    },
+    {
+      "id": "GP03",
+      "decision": "blocked"
+    },
+    {
+      "id": "GP04",
+      "decision": "blocked"
+    },
+    {
+      "id": "GP05",
+      "decision": "blocked"
+    },
+    {
+      "id": "GP06",
+      "decision": "allowed"
+    },
+    {
+      "id": "GP07",
+      "decision": "allowed"
+    },
+    {
+      "id": "GP08",
+      "decision": "allowed"
+    }
+  ]
+}

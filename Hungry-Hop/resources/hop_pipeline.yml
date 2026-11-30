@@ -1,0 +1,15 @@
+resources:
+  pipelines:
+    hop_pipeline:
+      id: 1000f5e1-effb-49f4-8a6a-5411d21fe615
+      name: hop_pipeline
+      serverless: true
+      catalog: hop
+      schema: silver
+      continuous: false
+      channel: CURRENT
+      configuration:
+        catalog: hop
+      libraries:
+        - glob:
+            include: "../HungryHop Food Delivery/hop_pipeline/transformations/**"

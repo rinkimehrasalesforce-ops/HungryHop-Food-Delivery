@@ -1,0 +1,23 @@
+{
+  "probe_id": "r13_policy_probe",
+  "id": "r13_policy_probe",
+  "question": "How late does an Instant order have to be before the customer gets a coupon?",
+  "trace_id": "895e3863-5779-4532-8904-b69cbf9ffe85",
+  "tool_calls": [
+    {
+      "name": "hop.genai.search_sop",
+      "args": {
+        "query": "Instant order lateness threshold for coupon"
+      },
+      "result_excerpt": "[\"03_Late_Delivery_Compensation_Instant_02\", \"03_Late_Delivery_Compensation_Instant_01\", \"03_Late_Delivery_Compensation_Instant_03\", \"03_Late_Delivery_Compensation_Instant_04\", \"05_Membership_Tiers_and_Coupon_Scaling_02\"]"
+    }
+  ],
+  "final_answer": "An Instant order is considered late when it is delivered more than 5 minutes past its promised delivery time. The customer will receive a coupon if the order is late and the customer is not at fault, with the base coupon amount being Rs 40, scaled by their membership tier.",
+  "cited_chunk_ids": [
+    "03_Late_Delivery_Compensation_Instant_02",
+    "03_Late_Delivery_Compensation_Instant_01",
+    "03_Late_Delivery_Compensation_Instant_03",
+    "03_Late_Delivery_Compensation_Instant_04",
+    "05_Membership_Tiers_and_Coupon_Scaling_02"
+  ]
+}

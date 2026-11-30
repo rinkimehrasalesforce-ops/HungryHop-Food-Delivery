@@ -1,0 +1,75 @@
+{
+  "version": 2,
+  "space_id": "01f1e8c3d58113e69ef2e87d82b6f130",
+  "title": "HungryHop Order Insights",
+  "warehouse_id": "54e821b96f3377a2",
+  "description": "R8 — Plain-English Q&A over HungryHop order data. Business rules baked in: late threshold per delivery class (Instant = 5 minutes, Standard = 20 minutes) and delivery time measured from the accepted event.",
+  "config": {
+    "sample_questions": [
+      {
+        "id": "13249b90682e467a9c7a1b6ef32a41d7",
+        "question": ["How many orders were placed in June 2026?"]
+      },
+      {
+        "id": "5f5a8ec52e284d228424239db278f12b",
+        "question": ["How many delivered orders were late, and what is the late rate by delivery class?"]
+      },
+      {
+        "id": "7b3a8632eb294ad1a90aa9ced5b4ce1a",
+        "question": ["What is our overall cancellation rate?"]
+      },
+      {
+        "id": "867a08166e554e6295a34c23fa305189",
+        "question": ["What is the average delivery time in minutes for Instant orders?"]
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "identifier": "hop.analytics.fact_orders"
+      }
+    ]
+  },
+  "instructions": {
+    "text_instructions": [
+      {
+        "id": "9939814d87ee49f6963d86a060557bb1",
+        "content": [
+          "Late thresholds by delivery class (use these exact numbers): Instant = 5 minutes, Standard = 20 minutes.",
+          "Delivery time is ALWAYS measured from the accepted event: actual_minutes = delivered minus accepted (accepted_ts to delivered_ts). Never measure delivery time from the placed event.",
+          "An order is LATE when its delivery time (actual_minutes) is strictly greater than its class threshold: late means actual_minutes > 5 for Instant and actual_minutes > 20 for Standard.",
+          "Only delivered orders can be late or have a delivery time. Cancelled orders have no delivery time; exclude them from late counts, late rates and delivery-time averages.",
+          "Late rate = late delivered orders divided by delivered orders; compute it per delivery class when comparing classes.",
+          "Cancellation rate = cancelled orders divided by all orders (delivered plus cancelled).",
+          "The value column is the order value in rupees; GMV = SUM(value).",
+          "placed_date_key is the placed date as YYYYMMDD (INT). Filter months like June 2026 as placed_date_key BETWEEN 20260601 AND 20260630.",
+          "delivery_class is 'instant' or 'standard'; status is 'delivered' or 'cancelled'.",
+          "Answer with a single SELECT or WITH query against hop.analytics.fact_orders."
+        ]
+      }
+    ],
+    "example_question_sqls": [
+      {
+        "id": "af1ffdc05c6348ebb3f80e6501592fff",
+        "question": ["How many orders do we have, how many were delivered, and what is the cancellation rate?"],
+        "sql": ["SELECT\n  COUNT(*) AS total_orders,\n  COUNT_IF(status = 'delivered') AS delivered_orders,\n  COUNT_IF(status = 'cancelled') AS cancelled_orders,\n  ROUND(COUNT_IF(status = 'cancelled') / COUNT(*), 4) AS cancellation_rate\nFROM hop.analytics.fact_orders"]
+      },
+      {
+        "id": "b06d4a71d748494ba49369a77808d485",
+        "question": ["How many delivered orders were late, using the class thresholds (Instant 5 minutes, Standard 20 minutes)?"],
+        "sql": ["SELECT\n  COUNT(*) AS delivered_orders,\n  COUNT_IF(CASE WHEN delivery_class = 'instant' THEN actual_minutes > 5\n                WHEN delivery_class = 'standard' THEN actual_minutes > 20 END) AS late_orders,\n  ROUND(COUNT_IF(CASE WHEN delivery_class = 'instant' THEN actual_minutes > 5\n                      WHEN delivery_class = 'standard' THEN actual_minutes > 20 END) / COUNT(*), 4) AS late_rate\nFROM hop.analytics.fact_orders\nWHERE status = 'delivered'"]
+      },
+      {
+        "id": "e4f2f5d82ac942ceb2f359a00b2621e5",
+        "question": ["What is the average delivery time in minutes (accepted to delivered) by delivery class?"],
+        "sql": ["SELECT\n  delivery_class,\n  ROUND(AVG(actual_minutes), 4) AS avg_delivery_minutes\nFROM hop.analytics.fact_orders\nWHERE status = 'delivered'\nGROUP BY delivery_class"]
+      },
+      {
+        "id": "fa1b3d3e5d114279a5d20618ecb538f0",
+        "question": ["What is the total order value (GMV)?"],
+        "sql": ["SELECT\n  ROUND(SUM(value), 2) AS gmv\nFROM hop.analytics.fact_orders"]
+      }
+    ]
+  }
+}

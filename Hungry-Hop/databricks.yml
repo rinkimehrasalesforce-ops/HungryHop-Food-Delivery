@@ -1,0 +1,29 @@
+bundle:
+  name: "Hungry-Hop"
+
+include:
+  - resources/hop_daily_job.yml
+  - resources/hop_pipeline.yml
+
+variables:
+  catalog:
+    description: Target catalog for the gold copy
+    default: hop_dev
+
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://dbc-ca7c7958-3677.cloud.databricks.com
+    variables:
+      catalog: hop_dev
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-ca7c7958-3677.cloud.databricks.com
+      root_path: /Users/rinkimehrasalesforce@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    run_as:
+      user_name: rinkimehrasalesforce@gmail.com
+    variables:
+      catalog: hop_prod

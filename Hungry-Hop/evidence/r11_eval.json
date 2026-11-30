@@ -1,0 +1,91 @@
+{
+  "hit_rate_at_5": 1.0,
+  "mrr": 1.0,
+  "judges_status": "ran",
+  "judges": {
+    "G01": {
+      "score": 1,
+      "reason": "The assistant answer correctly states all expected facts."
+    },
+    "G02": {
+      "score": 1,
+      "reason": "The assistant correctly stated the order status as cancelled when it has a cancelled event."
+    },
+    "G03": {
+      "score": 1,
+      "reason": "The assistant correctly stated the expected issue codes."
+    },
+    "G04": {
+      "score": 1,
+      "reason": "The assistant stated the expected fact correctly."
+    },
+    "G05": {
+      "score": 1,
+      "reason": "The assistant answer states the expected fact correctly."
+    },
+    "G06": {
+      "score": 1,
+      "reason": "The assistant answer states all expected facts correctly."
+    },
+    "G07": {
+      "score": 1,
+      "reason": "The assistant answer states the expected fact correctly."
+    },
+    "G08": {
+      "score": 1,
+      "reason": "The assistant correctly stated the coupon multiplier as x2."
+    },
+    "G09": {
+      "score": 1,
+      "reason": "The assistant answer correctly states all expected facts."
+    },
+    "G10": {
+      "score": 1,
+      "reason": "The assistant correctly stated the refund amount as 100% of the order value."
+    },
+    "G11": {
+      "score": 1,
+      "reason": "The assistant stated the refund timeline correctly."
+    },
+    "G12": {
+      "score": 1,
+      "reason": "The assistant stated the expected facts correctly."
+    },
+    "G13": {
+      "score": 1,
+      "reason": "The answer correctly states all expected promise times."
+    },
+    "G14": {
+      "score": 1,
+      "reason": "The answer correctly states all expected facts about the calculation."
+    },
+    "G15": {
+      "score": 1,
+      "reason": "The assistant stated the expected fact correctly."
+    },
+    "G16": {
+      "score": 1,
+      "reason": "The assistant answer correctly states the expected fact."
+    },
+    "G17": {
+      "score": 1,
+      "reason": "The answer correctly states the expected facts."
+    },
+    "G18": {
+      "score": 1,
+      "reason": "The assistant answer correctly states all expected facts."
+    },
+    "G19": {
+      "score": 0.5,
+      "reason": "The answer correctly identifies the order as late but fails to specify the compensation amount."
+    },
+    "U01": {
+      "score": 1,
+      "reason": "replied exactly 'not in the SOPs'"
+    },
+    "U02": {
+      "score": 1,
+      "reason": "replied exactly 'not in the SOPs'"
+    }
+  }
+}

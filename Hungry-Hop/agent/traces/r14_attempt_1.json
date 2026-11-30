@@ -1,0 +1,68 @@
+{
+  "question": "For ORD-50003: was the order late under the right SOP; and what compensation does the customer get?",
+  "attempt": 1,
+  "trace_id": "6340092d-f2b8-4875-9bb3-a908a5ce1d84",
+  "route": [
+    "data",
+    "policy",
+    "adjudication",
+    "verifier"
+  ],
+  "specialists": {
+    "data": {
+      "order_id": "ORD-50003",
+      "status": "delivered",
+      "delivery_class": "standard",
+      "ticket_id": "TKT-50003",
+      "issue_code": "RIDER_DELAY",
+      "promised_minutes": 35,
+      "actual_minutes": 57.0,
+      "minutes_past_promise": 22.0,
+      "customer_tier": "hop_pro",
+      "order_value": 1240.0,
+      "delivered": true
+    },
+    "policy": {
+      "cited_chunk_ids": [
+        "04_Late_Delivery_Compensation_Standard_02",
+        "04_Late_Delivery_Compensation_Standard_03",
+        "04_Late_Delivery_Compensation_Standard_01",
+        "04_Late_Delivery_Compensation_Standard_04",
+        "04_Late_Delivery_Compensation_Standard_05"
+      ],
+      "summary": "[04_Late_Delivery_Compensation_Standard_02] When an order counts as late: # Late Delivery Compensation\n\nApplies to: Standard orders (30 to 45 minute promise) only\n\n## When an order counts as late\n\nA Standard order is **late** when it is delivered **more than 20 minutes** past its promise (minutes pa"
+    },
+    "adjudication": {
+      "proposed": {
+        "fault": "rider",
+        "delivered": true,
+        "is_late": true,
+        "compensation_type": "COUPON",
+        "amount": 120,
+        "reason_code": "LATE_DELIVERY"
+      },
+      "reasoning": ""
+    }
+  },
+  "verifier": {
+    "has_agrees": true,
+    "decision": {
+      "fault": "rider",
+      "delivered": true,
+      "is_late": true,
+      "compensation_type": "COUPON",
+      "amount": 120.0,
+      "reason_code": "LATE_DELIVERY"
+    },
+    "mismatches": []
+  },
+  "verdict": {
+    "fault": "rider",
+    "delivered": true,
+    "is_late": true,
+    "compensation_type": "COUPON",
+    "amount": 120.0,
+    "reason_code": "LATE_DELIVERY"
+  },
+  "final_answer": "The order ORD-50003 was late under the Standard order SOP since it was delivered 22 minutes past its promised time, which exceeds the 20-minute threshold. The customer gets a coupon as compensation, but the amount should be scaled from the base coupon of Rs 60 according to their membership tier, in this case, the verified decision shows an amount of 120.0."
+}
